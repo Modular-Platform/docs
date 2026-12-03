@@ -31,6 +31,8 @@ Modular Query is version 0.1.0 beta. Win64 and Unreal Engine 5.8 are the current
 
 A profile panel, a player card, and a HUD can observe the same query key, such as `Users/1`. Modular Query shares one in-flight HTTP request and cached response between them. Show cached data during a stale refresh, and invalidate related queries when your game needs fresh data. [Read the query concepts](/docs/query/concepts/).
 
+[Watch the 45-second explainer](/docs/videos/modular-query-how-it-works.mp4) (MP4, 1.6 MB, silent with on-screen captions). It shows three widgets sharing one request for `Users/1`, cached data shown at once while a stale query refreshes in the background, invalidating the key, and the two editor steps: generating a Query Definition in the Workbench and selecting it on Observe Query.
+
 ## Define the query. Use it in your game.
 
 Try an endpoint in the Query Workbench, generate a Query Definition, and select that asset on a Blueprint query node. The definition holds the endpoint and cache key; each call supplies values such as `UserId`. The landing page includes a live Blueprint teaching model, real editor captures, and an optional C++ excerpt. The browser model uses local fixtures to demonstrate loading, cached results, refreshes and failures; it does not run Unreal code or make HTTP requests.
