@@ -1,0 +1,9 @@
+---
+import { liveBlueprintMarkup } from '../lib/live-blueprint-markup.mjs';
+import '../styles/live-blueprint.css';
+const { id = 'landing-query-demo' } = Astro.props;
+---
+<Fragment set:html={liveBlueprintMarkup({ id })} />
+<script>
+  import '../scripts/live-blueprint-demo.mjs';
+</script>

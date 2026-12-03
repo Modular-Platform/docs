@@ -1,0 +1,149 @@
+/* Warm brand colors stay legible in the documentation's two themes. */
+:root {
+	--sl-color-accent-low: #482a20;
+	--sl-color-accent: #e65b47;
+	--sl-color-accent-high: #f6ab64;
+	--sl-color-bg: #211d1b;
+	--sl-color-bg-nav: #292321;
+	--sl-color-bg-sidebar: #292321;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f8e6d7;
+	--sl-color-accent: #a63724;
+	--sl-color-accent-high: #702516;
+	--sl-color-bg: #faf7f2;
+	--sl-color-bg-nav: #f2ede6;
+	--sl-color-bg-sidebar: #f2ede6;
+}
+a[href], button, summary, select, label[for] { cursor: pointer; }
+:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 4px; }
+
+/* "For agents" links under each page title. */
+.agent-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+}
+.agent-links a,
+.agent-links button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--sl-color-text);
+	text-decoration: none;
+}
+.agent-links button {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+.agent-links a:hover,
+.agent-links button:hover {
+	color: var(--sl-color-text-accent);
+}
+
+/* Blueprint previews (see src/plugins/remark-blueprint.mjs). */
+.bp-preview {
+	margin: 1.5rem 0;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+.bp-preview__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.75rem;
+	padding: 0.5rem 0.75rem;
+	background: var(--sl-color-gray-6);
+	font-size: var(--sl-text-sm);
+}
+.bp-preview__title {
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.bp-preview__hint {
+	flex: 1;
+	color: var(--sl-color-text);
+}
+.bp-preview__expand {
+	min-height: 2.75rem;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 0.25rem;
+	background: none;
+	color: var(--sl-color-white);
+	font: inherit;
+	cursor: pointer;
+}
+.bp-preview__copy {
+	min-height: 2.75rem;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid var(--sl-color-accent);
+	border-radius: 0.25rem;
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.bp-preview ueb-blueprint {
+	display: block;
+}
+.bp-preview__source {
+	margin: 0 !important;
+	padding: 0.5rem 0.75rem;
+	border-top: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-sm);
+}
+.bp-preview__source pre {
+	max-height: 16rem;
+	overflow: auto;
+}
+
+/* Expanded: full screen through the Fullscreen API ... */
+.bp-preview:fullscreen {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: var(--sl-color-bg);
+}
+.bp-preview:fullscreen ueb-blueprint {
+	--ueb-height: calc(100vh - 3rem) !important;
+}
+.bp-preview:fullscreen .bp-preview__source {
+	display: none;
+}
+
+/* ... or, where the browser refuses that, an overlay over the window. Starlight isolates its main
+   pane, which would keep the overlay under the header and sidebars, so that is lifted meanwhile. */
+.bp-preview--expanded {
+	position: fixed;
+	inset: 1rem;
+	z-index: 1000;
+	margin: 0 !important;
+	background: var(--sl-color-bg);
+	box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6);
+}
+.bp-preview--expanded ueb-blueprint {
+	--ueb-height: calc(100vh - 2rem - 3rem) !important;
+}
+.bp-preview--expanded .bp-preview__source {
+	display: none;
+}
+html.bp-preview-open {
+	overflow: hidden;
+}
+html.bp-preview-open .main-pane {
+	isolation: auto;
+}
+
+.doc-preview { margin: 1.5rem 0; }
+.doc-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-hairline-light); border-radius: .4rem; }
+.doc-preview figcaption { margin-top: .5rem; font-size: var(--sl-text-sm); line-height: 1.6; color: var(--sl-color-text); }
+.doc-preview--node img { max-width: 359px; margin-inline: auto; }

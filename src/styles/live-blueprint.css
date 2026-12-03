@@ -1,0 +1,97 @@
+.live-blueprint-demo {
+  --demo-paper: #faf7f2; --demo-text: #292321; --demo-muted: #655a53; --demo-line: #d7ccc1; --demo-accent: #a63724;
+  container-type: inline-size; color: var(--demo-text); background: var(--demo-paper); border: 1px solid var(--demo-line); border-radius: 8px; padding: 20px; font-size: 15px; line-height: 1.55;
+}
+[data-theme='dark'] .live-blueprint-demo { --demo-paper: #292321; --demo-text: #faf7f2; --demo-muted: #c0b4a9; --demo-line: #65544a; --demo-accent: #f6ab64; }
+.live-blueprint-demo * { box-sizing: border-box; }
+.live-blueprint-demo h3, .live-blueprint-demo h4, .live-blueprint-demo p { margin: 0; }
+.live-blueprint-demo button, .live-blueprint-demo input, .live-blueprint-demo select { font: inherit; letter-spacing: normal; }
+.live-blueprint-demo button, .live-blueprint-demo select, .live-blueprint-demo summary { cursor: pointer; }
+.live-blueprint-demo :disabled { cursor: not-allowed; }
+.live-blueprint-demo :focus-visible { outline: 3px solid var(--demo-accent); outline-offset: 4px; }
+.live-demo-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 20px; }
+.live-demo-heading h3 { font-size: 23px; line-height: 1.25; letter-spacing: -.025em; }
+.live-demo-heading > span { font-size: 13px; color: var(--demo-muted); }
+.live-demo-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px 20px; }
+.live-demo-controls label, .live-demo-options label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.live-demo-controls input { width: 110px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--demo-line); border-radius: 5px; background: var(--demo-paper); color: var(--demo-text); }
+.live-demo-controls input[aria-invalid='true'] { border: 2px solid var(--demo-accent); }
+.live-blueprint-demo button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--demo-line); border-radius: 5px; background: var(--demo-paper); color: var(--demo-text); }
+.live-blueprint-demo button:hover:enabled { border-color: var(--demo-text); text-decoration: underline; text-underline-offset: 3px; }
+.live-blueprint-demo button:active:enabled { transform: translateY(1px); }
+.live-blueprint-demo button:disabled { opacity: .6; }
+.live-blueprint-demo .live-demo-run { background: var(--demo-text); color: var(--demo-paper); border-color: var(--demo-text); font-weight: 650; }
+.live-demo-controls > p { flex-basis: 100%; color: var(--demo-muted); font-size: 13px; }
+.live-blueprint-demo .live-demo-status { min-height: 82px; padding-block: 14px; font-size: 14px; }
+.live-blueprint-demo[data-phase='error'] .live-demo-status { color: var(--demo-accent); font-weight: 600; }
+.live-demo-graph-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.live-demo-graph-tools button { min-width: 44px; }
+.live-demo-graph-tools > span { color: var(--demo-muted); font-size: 12px; margin-left: 8px; }
+.live-demo-canvas { position: relative; height: 430px; width: 100%; overflow: hidden; border: 1px solid #52616a; border-radius: 6px; background-color: #171c20; background-image: linear-gradient(#283036 1px, transparent 1px), linear-gradient(90deg, #283036 1px, transparent 1px); background-size: 24px 24px; cursor: grab; touch-action: pan-y pinch-zoom; }
+.live-demo-canvas:active { cursor: grabbing; }
+.live-demo-canvas:focus-visible { outline-color: #f6ab64; }
+.live-demo-world { position: absolute; top: 0; left: 0; width: 980px; height: 420px; transform-origin: 0 0; user-select: none; }
+.live-demo-world > * { margin: 0; }
+.live-demo-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.live-demo-wires path { fill: none; stroke: #86949d; stroke-width: 2; }
+.live-demo-wires path.live-demo-value-wire { stroke: #66bbdf; }
+.live-demo-wires path.is-firing { stroke: #f6ab64; stroke-width: 4; }
+.live-demo-wires path.live-demo-value-wire.is-firing { stroke: #9ddcf5; }
+.live-demo-wires-stacked { display: none; }
+.live-demo-node { position: absolute; background: #1c2328; border: 2px solid #75828a; border-radius: 7px; color: #f3f5f6; overflow: visible; }
+.live-demo-node.is-executing { border-color: #f6ab64; }
+.live-demo-node strong { color: inherit; }
+.live-blueprint-demo .live-demo-node h4 { border-radius: 4px 4px 0 0; padding: 10px 12px; font-size: 15px; font-weight: 650; line-height: 1.25; letter-spacing: 0; color: #fff; }
+.live-demo-event { left: 24px; top: 84px; width: 170px; height: 112px; }
+.live-demo-event h4 { background: #803837; }
+.live-demo-event p { padding: 18px 12px; font-size: 13px; color: #c2ccd2; }
+.live-demo-query { left: 260px; top: 44px; width: 360px; height: 332px; }
+.live-demo-query h4 { background: #385463; white-space: nowrap; }
+.live-demo-definition { position: absolute; left: 22px; top: 64px; display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.live-demo-definition strong { padding: 5px 9px; background: #303b42; font-size: 14px; font-weight: 500; border-radius: 3px; }
+.live-demo-param { position: absolute; left: 22px; top: 112px; display: flex; gap: 16px; align-items: center; font-size: 14px; }
+.live-demo-param::before { content: ''; display: block; width: 9px; height: 9px; border: 2px solid #f58bd6; border-radius: 50%; }
+.live-demo-param strong { font-size: 15px; font-weight: 600; }
+.live-demo-exec { position: absolute; display: block; width: 13px; height: 13px; background: #f3f5f6; clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%); }
+.event-out { top: 52px; right: -7px; }
+.query-in { top: 54px; left: -6px; }
+.live-demo-port { position: absolute; right: 20px; font-size: 14px; line-height: 20px; }
+.live-demo-port i { position: absolute; right: -27px; top: 3px; width: 13px; height: 13px; background: #d8e2e8; clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%); }
+.live-demo-port.is-firing { color: #f6ab64; font-weight: 700; }
+.live-demo-port.is-firing i { background: #f6ab64; }
+.port-loading { top: 156px; }
+.port-data { top: 200px; }
+.port-error { top: 244px; }
+.port-state { top: 288px; color: #b4dceb; }
+.port-state i { background: #66bbdf; border-radius: 50%; clip-path: none; }
+.live-demo-widget { left: 720px; top: 120px; width: 230px; height: 232px; }
+.live-demo-widget h4 { background: #51453a; }
+.live-demo-widget .live-demo-name-label { padding: 19px 14px 8px; font-size: 12px; color: #c2ccd2; }
+.live-demo-widget > strong { display: block; padding-inline: 14px; font-size: 21px; line-height: 1.35; letter-spacing: -.025em; }
+.live-demo-widget > p:last-of-type { margin-top: 14px; padding-inline: 14px; font-size: 13px; line-height: 1.6; color: #c2ccd2; }
+.live-demo-widget-pin { position: absolute; left: -6px; width: 11px; height: 11px; background: #d8e2e8; border-radius: 50%; }
+.widget-loading { top: 47px; }.widget-data { top: 93px; }.widget-error { top: 139px; }.widget-state { top: 183px; background: #66bbdf; }
+.live-demo-metrics { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-block: 14px; font-size: 13px; }
+.live-demo-metrics code { color: inherit; background: transparent; font-size: 13px; }
+.live-demo-options, .live-demo-output { border-top: 1px solid var(--demo-line); padding-block: 4px; }
+.live-blueprint-demo summary { min-height: 44px; padding-block: 10px; font-weight: 600; font-size: 14px; }
+.live-blueprint-demo summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.live-demo-options-body { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding-block: 12px; }
+.live-demo-options select { min-height: 44px; padding: 8px; background: var(--demo-paper); color: var(--demo-text); border: 1px solid var(--demo-line); border-radius: 5px; }
+.live-demo-options > p { color: var(--demo-muted); font-size: 13px; padding-block: 4px 14px; }
+.live-demo-output pre { max-width: 100%; max-height: 220px; overflow: auto; padding: 14px; margin-block: 10px; background: #1c2328; color: #f3f5f6; border-radius: 5px; font-size: 13px; line-height: 1.6; }
+.live-demo-output ol { margin: 10px 0 14px; padding-left: 22px; font-size: 13px; }
+.live-blueprint-demo .live-demo-note { margin-top: 12px; color: var(--demo-muted); font-size: 12px; line-height: 1.7; }
+@container (max-width: 820px) {
+  .live-blueprint-demo .live-demo-status { min-height: 100px; }
+  .live-demo-canvas { height: 720px; }
+  .live-demo-world { width: 360px; height: 720px; }
+  .live-demo-wires-wide { display: none; }.live-demo-wires-stacked { display: block; }
+  .live-demo-event { left: 20px; top: 20px; height: 92px; }
+  .live-demo-query { left: 20px; top: 134px; width: 320px; }
+  .live-demo-query h4 { font-size: 14px; }
+  .live-demo-widget { left: 20px; top: 496px; width: 320px; height: 216px; }
+  .live-demo-graph-tools > span { width: 100%; margin: 4px 0 0; }
+}
+@media (max-width: 600px) { .live-blueprint-demo { padding: 14px; }.live-demo-heading h3 { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .live-blueprint-demo *, .live-blueprint-demo *::before, .live-blueprint-demo *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

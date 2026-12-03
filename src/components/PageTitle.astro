@@ -1,0 +1,155 @@
+---
+// Starlight's page title, plus the "for agents" links, and the loader for Blueprint previews.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import '../styles/live-blueprint.css';
+
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { id } = Astro.locals.starlightRoute;
+const markdownHref = `${root}/${id || 'index'}.md`;
+---
+
+<Default><slot /></Default>
+<div class="agent-links">
+	<a href={markdownHref}>View as Markdown</a>
+	<button type="button" class="agent-links__copy" data-markdown={markdownHref}>Copy page as Markdown</button>
+	<a href={`${root}/llms.txt`}>llms.txt</a>
+</div>
+
+<script>
+	import '../scripts/live-blueprint-demo.mjs';
+	// "Copy page as Markdown": fetch this page's .md twin and put it on the clipboard.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('.agent-links__copy')) {
+		button.addEventListener('click', async () => {
+			const label = button.textContent;
+			try {
+				const response = await fetch(button.dataset.markdown ?? '');
+				await navigator.clipboard.writeText(await response.text());
+				button.textContent = 'Copied';
+			} catch {
+				button.textContent = 'Copy failed';
+			}
+			setTimeout(() => (button.textContent = label), 1500);
+		});
+	}
+
+	// Blueprint previews. The viewer is only downloaded on pages that have one.
+	const previews = document.querySelectorAll<HTMLElement>('.bp-preview');
+	if (previews.length > 0) {
+		// Styles and fonts before the viewer: it measures pin positions once, when it draws the
+		// nodes, and wires drawn against unstyled nodes would stay where those pins were.
+		await import('ueblueprint/dist/css/ueb-style.min.css');
+		await Promise.all([document.fonts.load('1em Roboto'), document.fonts.load('condensed 1em Roboto')]).catch(() => {});
+		await import('ueblueprint');
+
+		const syncTheme = () => {
+			const light = document.documentElement.dataset.theme === 'light';
+			for (const graph of document.querySelectorAll('ueb-blueprint')) {
+				graph.classList.toggle('ueb-light-mode', light);
+			}
+		};
+		syncTheme();
+		new MutationObserver(syncTheme).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme'],
+		});
+
+
+		// The viewer opens at the graph's origin, wherever the nodes are. Bring them into view: graphs
+		// without a zoom of their own (data-fit) get the largest zoom that shows every node, then all
+		// are centred on their nodes. Measured on screen, after the viewer has laid the nodes out.
+		const nodeBox = (graph: any) => {
+			const rects = graph.getNodes().map((node: Element) => node.getBoundingClientRect());
+			return {
+				left: Math.min(...rects.map((r: DOMRect) => r.left)),
+				right: Math.max(...rects.map((r: DOMRect) => r.right)),
+				top: Math.min(...rects.map((r: DOMRect) => r.top)),
+				bottom: Math.max(...rects.map((r: DOMRect) => r.bottom)),
+			};
+		};
+		const fit = async (graph: any, chooseZoom: boolean) => {
+			if (graph.getNodes().length === 0) return;
+			const viewport = graph.template.viewportElement as HTMLElement;
+			for (let attempt = 0; attempt < 20 && nodeBox(graph).right - nodeBox(graph).left <= 0; attempt++) {
+				await new Promise((resolve) => setTimeout(resolve, 50));
+			}
+			if (chooseZoom) {
+				for (let zoom = 0; zoom >= -12; zoom--) {
+					graph.setZoom(zoom);
+					await graph.updateComplete;
+					const box = nodeBox(graph);
+					const view = viewport.getBoundingClientRect();
+					if (box.right - box.left + 48 <= view.width && box.bottom - box.top + 48 <= view.height) break;
+				}
+			}
+			// The viewer applies its own initial scroll during its first updates; centre, measure, and
+			// correct until the nodes stay in the middle.
+			for (let attempt = 0; attempt < 6; attempt++) {
+				await graph.updateComplete;
+				await new Promise((resolve) => setTimeout(resolve, 30));
+				const box = nodeBox(graph);
+				const view = viewport.getBoundingClientRect();
+				const dx = (box.left + box.right) / 2 - (view.left + view.width / 2);
+				const dy = (box.top + box.bottom) / 2 - (view.top + view.height / 2);
+				if (Math.abs(dx) < 2 && Math.abs(dy) < 2) break;
+				graph.scrollDelta(dx, dy, false);
+			}
+		};
+
+		for (const preview of previews) {
+			const graph = preview.querySelector<any>('ueb-blueprint');
+			if (graph) {
+				await graph.updateComplete;
+				await fit(graph, graph.hasAttribute('data-fit'));
+			}
+
+			// Expand: the same graph full screen (the browser's Fullscreen API; an overlay where that is
+			// refused), refitted to the larger view. Escape or the button again brings it back.
+			const expand = preview.querySelector<HTMLButtonElement>('.bp-preview__expand');
+			const isExpanded = () =>
+				document.fullscreenElement === preview || preview.classList.contains('bp-preview--expanded');
+			const showState = async () => {
+				const expanded = isExpanded();
+				if (expand) {
+					expand.textContent = expanded ? 'Close' : 'Expand';
+					expand.setAttribute('aria-pressed', String(expanded));
+				}
+				if (graph) {
+					await graph.updateComplete;
+					await fit(graph, expanded || graph.hasAttribute('data-fit'));
+				}
+			};
+			const setOverlay = (on: boolean) => {
+				preview.classList.toggle('bp-preview--expanded', on);
+				document.documentElement.classList.toggle('bp-preview-open', on);
+				showState();
+			};
+			expand?.addEventListener('click', async () => {
+				if (document.fullscreenElement === preview) return document.exitFullscreen();
+				if (preview.classList.contains('bp-preview--expanded')) return setOverlay(false);
+				try {
+					await preview.requestFullscreen();
+				} catch {
+					setOverlay(true);
+				}
+			});
+			document.addEventListener('fullscreenchange', () => {
+				if (document.fullscreenElement === preview || !document.fullscreenElement) showState();
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && preview.classList.contains('bp-preview--expanded')) setOverlay(false);
+			});
+
+			const button = preview.querySelector<HTMLButtonElement>('.bp-preview__copy');
+			const source = preview.querySelector('.bp-preview__source code');
+			button?.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(source?.textContent ?? '');
+					button.textContent = 'Copied - paste into a graph';
+				} catch {
+					button.textContent = 'Copy failed - use the text below';
+				}
+				setTimeout(() => (button.textContent = 'Copy nodes'), 2000);
+			});
+		}
+	}
+</script>

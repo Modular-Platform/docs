@@ -1,0 +1,162 @@
+---
+import mark from '../assets/brand/mark.svg';
+import logoInk from '../assets/brand/logo-horizontal-ink.svg';
+import logoWhite from '../assets/brand/logo-horizontal-white.svg';
+import QueryPreview from '../components/QueryPreview.astro';
+import '../styles/landing.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const query = `${base}/query/`;
+const description = 'Focused Unreal Engine plugins for Blueprint and C++. Start with Modular Query for cached, shared HTTP queries and JSON data.';
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modular Platform | Unreal Engine plugins that fit your game</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://modular-platform.github.io/docs/" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="alternate" type="text/markdown" href={`${base}/index.md`} title="This page as Markdown" />
+    <link rel="help" type="text/plain" href={`${base}/llms.txt`} title="Documentation index for agents" />
+    <meta property="og:title" content="Modular Platform" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      (() => {
+        let saved = 'auto';
+        try { saved = localStorage.getItem('starlight-theme') || 'auto'; } catch {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+          ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="brand" href={`${base}/`} aria-label="Modular Platform home">
+        <img class="logo-light" src={logoInk.src} width={logoInk.width} height={logoInk.height} alt="Modular Platform" />
+        <img class="logo-dark" src={logoWhite.src} width={logoWhite.width} height={logoWhite.height} alt="Modular Platform" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#plugins">Plugins</a>
+        <a href={query}>Documentation</a>
+        <a href="https://github.com/Modular-Platform">GitHub</a>
+      </nav>
+      <div class="theme-control">
+        <label for="theme">Theme</label>
+        <select id="theme" name="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" data-pagefind-body>
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Your game.<br />One module<br /><span>at a time.</span></h1>
+          <p class="hero-description">Focused plugins for Unreal Engine. Bring server data into your game with Modular Query, then build from there.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href={`${query}quick-start/`}>Create your first query</a>
+            <a class="text-link" href="#preview">Try the Blueprint preview</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src={mark.src} width={mark.width} height={mark.height} alt="Assembly: interlocking coral and apricot blocks" fetchpriority="high" loading="eager" />
+          <p>Independent modules.<br />A familiar Unreal workflow.</p>
+          <span class="art-caption">Blueprint + C++</span>
+        </div>
+      </section>
+
+      <section id="plugins" class="module-section shell" aria-labelledby="modules-title">
+        <div class="section-intro">
+          <h2 id="modules-title">Pick the system<br />you need.</h2>
+          <p>Use a module for a specific job.<br />Keep the rest of your project yours.</p>
+        </div>
+        <div class="module-list">
+          <article class="module-row">
+            <div class="module-name"><span class="module-kind">Server data</span><h3>Modular Query</h3></div>
+            <p>HTTP queries, shared caching, and JSON access for the data your game keeps on screen.</p>
+            <div class="module-meta"><span>0.1.0 beta</span><span>UE 5.8 · Win64</span><a class="text-link" href={query}>Query documentation</a></div>
+          </article>
+          <article class="module-row module-upcoming">
+            <div class="module-name"><span class="module-kind">Platform integration</span><h3>Modular Steam</h3></div>
+            <p>Steam integration is the next module in development. Documentation will follow when it is ready.</p>
+            <div class="module-meta"><span>In development</span></div>
+          </article>
+        </div>
+      </section>
+
+      <QueryPreview />
+
+      <section class="query-section" aria-labelledby="query-title">
+        <div class="query-inner shell">
+          <div class="query-copy">
+            <p class="section-label">Inside Modular Query</p>
+            <h2 id="query-title">Same data.<br />Shared work.</h2>
+            <p>A profile panel, a player card, and a HUD can observe the same query key. Modular Query shares the request and cached response between them.</p>
+            <a class="text-link" href={`${query}concepts/`}>Read how queries are shared</a>
+          </div>
+          <figure class="query-flow">
+            <figcaption>Query sharing, illustrated</figcaption>
+            <div class="endpoint"><span>HTTP endpoint</span><code>GET /users/1</code></div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="cache"><span>Shared query cache</span><code>Users/1</code></div>
+            <div class="branch" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="observers"><span>Profile panel</span><span>Player card</span><span>HUD</span></div>
+            <p class="flow-note">One key. One in-flight request. Updates for every observer.</p>
+          </figure>
+        </div>
+        <div class="query-details shell">
+          <p><strong>Show cached data.</strong> Keep the current response visible while a stale query refreshes.</p>
+          <p><strong>Refresh by key.</strong> Invalidate related queries when your game needs fresh data.</p>
+        </div>
+      </section>
+
+      <section class="guides-section shell" aria-labelledby="guides-title">
+        <div class="guides-heading"><h2 id="guides-title">Put it in<br />your project.</h2><p>Start with a working query.<br />Go deeper when you need to.</p></div>
+        <div class="guide-list">
+          <a class="guide guide-primary" href={`${query}quick-start/`}><span class="guide-type">Query Definition guide</span><h3>From endpoint to Blueprint</h3><p>Generate a Query Definition in the Workbench, then select it on a query node.</p><span class="guide-action">Create your first query</span></a>
+          <a class="guide" href={`${query}workbench/`}><h3>Try your API in the editor</h3><p>Send a request, inspect the response, and create a Query Definition.</p><span class="guide-action">Open the Workbench guide</span></a>
+          <a class="guide" href={`${query}cpp-api/`}><h3>Work directly in C++</h3><p>Use the Query Client to observe data and manage the cache from code.</p><span class="guide-action">Read the C++ API</span></a>
+        </div>
+      </section>
+
+      <aside class="agent-section shell" aria-labelledby="agent-title">
+        <h2 id="agent-title">Bring your tools along.</h2>
+        <p>The same docs are available as Markdown. Blueprint examples include node text you can paste into the editor.</p>
+        <a class="text-link" href={`${base}/llms.txt`}>Read the agent documentation index</a>
+      </aside>
+    </main>
+
+    <footer class="site-footer shell">
+      <p>Modular Platform <span>Tools that fit your game.</span></p>
+      <div><a href={`${query}limitations/`}>Supported versions & limitations</a><a href={`${query}blueprint-nodes/`}>Blueprint node reference</a></div>
+    </footer>
+    <script>
+      const picker = document.querySelector<HTMLSelectElement>('#theme');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      const readTheme = () => {
+        try { return localStorage.getItem('starlight-theme') || 'auto'; } catch { return 'auto'; }
+      };
+      const applyTheme = (value: string) => {
+        document.documentElement.dataset.theme = value === 'light' || value === 'dark'
+          ? value : systemTheme.matches ? 'dark' : 'light';
+      };
+      if (picker) {
+        const saved = readTheme();
+        picker.value = saved === 'light' || saved === 'dark' ? saved : 'auto';
+        picker.addEventListener('change', () => {
+          applyTheme(picker.value);
+          try { localStorage.setItem('starlight-theme', picker.value === 'auto' ? '' : picker.value); } catch {}
+        });
+        systemTheme.addEventListener('change', () => { if (picker.value === 'auto') applyTheme('auto'); });
+      }
+    </script>
+  </body>
+</html>

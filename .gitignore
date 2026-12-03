@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+
+# Internal delivery-gate log; kept local
+anti-slop-report.txt
